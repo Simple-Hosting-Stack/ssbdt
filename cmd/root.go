@@ -1,5 +1,5 @@
 /*
-Copyright © 2025 Daniel Haanpaa <djh@nexus-sds.com>
+Copyright © 2025 Daniel Haanpaa <djhaanpaa@gmail.com>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -34,13 +34,8 @@ var cfgFile string
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
 	Use:   "ssbdt",
-	Short: "A brief description of your application",
-	Long: `A longer description that spans multiple lines and likely contains
-examples and usage of using your application. For example:
-
-Cobra is a CLI library for Go that empowers applications.
-This application is a tool to generate the needed files
-to quickly create a Cobra application.`,
+	Short: "SimpleStack Build & Deployment Tool",
+	Long:  `Your friendly simple stack tool that is used for being able to deploy simply to a VPS or on premise server`,
 	// Uncomment the following line if your bare application
 	// has an action associated with it:
 	// Run: func(cmd *cobra.Command, args []string) { },
