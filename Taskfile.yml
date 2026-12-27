@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: '3'
+
+vars:
+  APP_NAME: ssbdt
+
+tasks:
+  default:
+    desc: List all tasks
+    cmds:
+      - task -l
+    silent: true
+
+  build:
+    desc: Build the application
+    cmds:
+      - go build -o ./dist/{{.APP_NAME}}
