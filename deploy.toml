@@ -14,6 +14,10 @@ commands = []
 [server-script.chk]
 commands = ['ls -alh /platform/bin']
 
+[postversion-script]
+[postversion-script.posttest]
+commands = ['echo $SSBDT_CURRENT_LINK/', 'ls -lh $SSBDT_CURRENT_LINK', 'echo -----']
+
 [remote-config]
 [remote-config.default]
 ssh-connection = 'srv0'

@@ -33,3 +33,20 @@ tasks:
     deps: [build-localdev]
     cmds:
       - cp -v ./tmp/{{.APP_NAME}}.localdev ./dist/{{.APP_NAME}}.localdev
+
+  build-mac:
+    desc: Build a universal macOS binary and copy to the dist folder
+    platforms: [darwin]
+    cmds:
+      - GOOS=darwin GOARCH=arm64 go build -o ./tmp/{{.APP_NAME}}-darwin-arm64
+      - GOOS=darwin GOARCH=amd64 go build -o ./tmp/{{.APP_NAME}}-darwin-amd64
+      - mkdir -p ./dist
+      - lipo -create -output ./dist/{{.APP_NAME}}-darwin-universal ./tmp/{{.APP_NAME}}-darwin-arm64 ./tmp/{{.APP_NAME}}-darwin-amd64
+
+  install:
+    desc: Install the macOS build to ~/bin
+    platforms: [darwin]
+    deps: [build-mac]
+    cmds:
+      - mkdir -p "$HOME/bin"
+      - install -m 755 ./dist/{{.APP_NAME}}-darwin-universal "$HOME/bin/{{.APP_NAME}}"
