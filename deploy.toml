@@ -1,0 +1,21 @@
+[config]
+app-name = 'ssbdt'
+use-taskfile = true
+use-makefile = false
+build-tasks = ['build']
+publish-tasks = ['publish']
+publish-folder = './dist'
+
+[local-script]
+[local-script.bld]
+commands = []
+
+[server-script]
+[server-script.chk]
+commands = ['ls -alh /platform/bin']
+
+[remote-config]
+[remote-config.default]
+ssh-connection = 'srv0'
+remote-folder = '/platform/ssbdt'
+use-versioned = true

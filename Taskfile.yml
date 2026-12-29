@@ -15,4 +15,21 @@ tasks:
   build:
     desc: Build the application
     cmds:
-      - go build -o ./dist/{{.APP_NAME}}
+      - go build -o ./tmp/{{.APP_NAME}}
+
+  build-localdev:
+    desc: Build the application for local development
+    cmds:
+      - go build -o ./tmp/{{.APP_NAME}}.localdev -tags localdev
+
+  publish:
+    desc: Publish the application release
+    deps: [build]
+    cmds:
+      - cp -v ./tmp/{{.APP_NAME}} ./dist/{{.APP_NAME}}
+
+  publish-localdev:
+    desc: Publish the application release for local development
+    deps: [build-localdev]
+    cmds:
+      - cp -v ./tmp/{{.APP_NAME}}.localdev ./dist/{{.APP_NAME}}.localdev
